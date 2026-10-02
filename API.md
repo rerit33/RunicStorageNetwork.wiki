@@ -2,7 +2,7 @@
 
 Assembly: `RunicStorageNetwork.dll` 0.8.8. Namespace: `RunicStorageNetwork.API`. Contract version: `NetworkResources.ContractVersion == 1`.
 
-Available starting with **Runic Storage Network 0.8.8**. The API is **experimental, disabled by default, and may cause errors**. Enable experimental distant storage to use it; see [Configuration](https://github.com/rerit33/RunicStorageNetwork/wiki/Configuration#experimental-distant-storage).
+Available starting with **Runic Storage Network 0.8.8**. The API requires distant storage, enabled by default for new configurations from 1.0. You can turn it off in [Configuration](https://github.com/rerit33/RunicStorageNetwork/wiki/Configuration#experimental-distant-storage). Existing settings are kept when updating.
 
 The author has tested the API in single-player near a core and with the core unloaded, consuming iron nails in different quantities. Reviewed logs contain successful one- and five-nail payments without API errors. Multiplayer testing of the API is still pending. The automated suite uses game stand-ins and does not replace that testing.
 
@@ -169,7 +169,7 @@ The normal path is lightweight; decoding one inventory, building a graph and inv
 
 ## Local test consumer
 
-See [the separate consumer README](https://github.com/rerit33/RunicStorageNetwork/blob/main/examples/ApiTestMod/README.md) and [its source](https://github.com/rerit33/RunicStorageNetwork/blob/main/examples/ApiTestMod/ApiTestMod.cs). It uses only the public API. Build with `tools/BuildApiPreview.ps1` using the repository's [local build setup](https://github.com/rerit33/RunicStorageNetwork/blob/main/BUILDING.md). It consumes materials into a saved counter, demonstrates same-ID replay and automatic retry after `NoDebit`, and deliberately restricts itself to single-player. The test plugin is not included in the Thunderstore or Hexium package.
+See [the separate consumer README](https://github.com/rerit33/RunicStorageNetwork/blob/main/examples/ApiTestMod/README.md) and [its source](https://github.com/rerit33/RunicStorageNetwork/blob/main/examples/ApiTestMod/ApiTestMod.cs). It uses only the public API and is compiled as a separate plugin against the matching RSN DLL and game references; see the repository's [local build setup](https://github.com/rerit33/RunicStorageNetwork/blob/main/BUILDING.md). It consumes materials into a saved counter, demonstrates same-ID replay and automatic retry after `NoDebit`, and deliberately restricts itself to single-player. The test plugin is not included in the Thunderstore or Hexium package.
 
 For an actual multiplayer integration, test simultaneous payments and player crafting, another player opening the same chest, source-owner disconnects, machine ownership changes, and recovery of the original request without duplicate production. Also test startup with the experimental option disabled and access to a core that has not loaded near any player.
 
